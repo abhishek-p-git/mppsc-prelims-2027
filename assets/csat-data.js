@@ -65,3 +65,6 @@ var CSAT_TESTS=[
     var o=q.o,oh=q.oh;q.o=rest.map(function(j){return o[j]});if(oh)q.oh=rest.map(function(j){return oh[j]});q.a=pos;
   });k++});
 })();
+
+// Topic of each question, for the tracker
+(function(){var TAGS={"csat1": ["csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-quant", "csat-decide", "csat-decide", "csat-read", "csat-read", "csat-read"], "csat2": ["csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-quant", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-reason", "csat-quant", "csat-quant", "csat-decide", "csat-decide", "csat-read", "csat-read", "csat-read"]};CSAT_TESTS.forEach(function(t){(TAGS[t.id]||[]).forEach(function(c,i){if(t.questions[i])t.questions[i].t=c})})})();

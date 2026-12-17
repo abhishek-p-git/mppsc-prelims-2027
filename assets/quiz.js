@@ -1,5 +1,6 @@
-// Quiz engine: +3 for correct, -1 for wrong, 0 for unattempted (MPPSC 2027 pattern). English and Hindi.
-function runQuizPage(TESTS, rootId){
+// Quiz engine (each submitted test is saved to localStorage "hist" for the tracker): +3 for correct, -1 for wrong, 0 for unattempted (MPPSC 2027 pattern). English and Hindi.
+function runQuizPage(TESTS, rootId, opts){
+  opts=opts||{};
   var root=document.getElementById(rootId), timerId=null;
   function key(t){return "best:"+t.id}
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
@@ -22,7 +23,7 @@ function runQuizPage(TESTS, rootId){
   function start(t,practice){
     var ans={}, left=t.minutes*60, done=false;
     var h='<div class="quiz-bar"><b>'+E(t.title,t.titleh)+'</b><span class="timer" id="tm"></span><span id="cnt" class="small muted"></span>'+
-      '<span><button class="btn ghost" id="back">'+L("All tests","सभी टेस्ट")+'</button> '+(practice?'':'<button class="btn" id="sub">'+L("Submit","जमा करें")+'</button>')+'</span></div><div id="qs"></div><div id="res"></div>';
+      '<span><button class="btn ghost" id="back">'+L("All tests","सभी टेस्ट")+'</button> '+'<button class="btn" id="sub">'+(practice?L("Finish and save","समाप्त कर सहेजें"):L("Submit","जमा करें"))+'</button>'+'</span></div><div id="qs"></div><div id="res"></div>';
     root.innerHTML=h;
     var qs=document.getElementById("qs"), out="";
     t.questions.forEach(function(q,i){
@@ -44,7 +45,7 @@ function runQuizPage(TESTS, rootId){
     var tm=document.getElementById("tm");
     function tick(){if(practice){tm.innerHTML=L("Practice","अभ्यास");return}var m=Math.floor(left/60),s=left%60;tm.textContent=m+":"+(s<10?"0":"")+s;if(left<=0){submit();return}left--;}
     tick(); if(!practice)timerId=setInterval(tick,1000);
-    if(!practice)document.getElementById("sub").onclick=function(){if(confirm(both("Submit the test now?","टेस्ट अभी जमा करें?")))submit()};
+    document.getElementById("sub").onclick=function(){if(practice||confirm(both("Submit the test now?","टेस्ट अभी जमा करें?")))submit()};
     function submit(){
       if(done)return; done=true; clearInterval(timerId);
       var c=0,w=0; t.questions.forEach(function(q,i){if(ans[i]===undefined)return; if(ans[i]===q.a)c++; else w++; });
@@ -53,6 +54,11 @@ function runQuizPage(TESTS, rootId){
       var n=t.questions.length, score=3*c-w, max=3*n, pct=Math.round(score/max*1000)/10;
       var best=parseInt(localStorage.getItem(key(t)),10); if(isNaN(best))best=-1e9; if(score>best)localStorage.setItem(key(t),score+"/"+max);
       var accuracy=(c+w)?Math.round(c/(c+w)*100):0;
+      try{var tp={};t.questions.forEach(function(q,i){var k=q.t||t.topic||"other";if(!tp[k])tp[k]=[0,0,0];tp[k][2]++;if(ans[i]!==undefined){tp[k][1]++;if(ans[i]===q.a)tp[k][0]++;}});
+        var hist=JSON.parse(localStorage.getItem("hist")||"[]");
+        hist.push({id:t.id,ti:t.title,th:t.titleh||"",d:new Date().toISOString(),s:score,m:max,c:c,w:w,n:n,p:practice?1:0,tp:tp});
+        if(hist.length>600)hist=hist.slice(-600);localStorage.setItem("hist",JSON.stringify(hist));}catch(e){}
+      if(opts.onSubmit)try{opts.onSubmit()}catch(e){}
       var verdict=pct>=40?'<span class="pill green">'+L("Above the 40% qualifying line","40% क्वालिफाइंग रेखा से ऊपर")+'</span>':'<span class="pill red">'+L("Below the 40% qualifying line","40% क्वालिफाइंग रेखा से नीचे")+'</span>';
       document.getElementById("sub").disabled=true;
       document.getElementById("res").innerHTML='<div class="card result" style="margin-top:20px"><p class="eyebrow">'+L("Your result","आपका परिणाम")+'</p><div class="stat">'+score+' / '+max+'</div><p class="muted">'+pct+'%</p>'+verdict+
@@ -61,5 +67,5 @@ function runQuizPage(TESTS, rootId){
       document.getElementById("res").scrollIntoView({behavior:"smooth"});
     }
   }
-  picker();
+  if(opts.onlyStart&&TESTS.length===1){picker();}else picker();
 }

@@ -4,12 +4,24 @@
   root.setAttribute("data-lang",lang);
   function L(en,hi){return '<span class="en" lang="en">'+en+'</span><span class="hi" lang="hi">'+hi+'</span>'}
   window.L=L;
-  var pages=[["index.html","Home","होम"],["plan.html","Plan","योजना"],["schedule.html","Daily schedule","दैनिक समय-सारिणी"],["mp-gk.html","MP GK","मध्य प्रदेश जीके"],["static-gk.html","Static GK","स्थिर जीके"],["current-affairs.html","Current affairs","करेंट अफेयर्स"],["csat.html","CSAT","सीसैट"],["expected.html","Expected topics","संभावित टॉपिक"],["gs-tests.html","GS tests","सामान्य अध्ययन टेस्ट"],["mock-tests.html","CSAT mocks","सीसैट मॉक"]];
+  var groups=[
+    ["study","Study","पढ़ाई",[["plan.html","Plan","योजना"],["schedule.html","Daily schedule","दैनिक समय-सारिणी"],["mp-gk.html","MP GK","मध्य प्रदेश जीके"],["static-gk.html","Static GK","स्थिर जीके"],["ncert.html","NCERT notes","एनसीईआरटी नोट्स"],["csat.html","CSAT tricks","सीसैट ट्रिक्स"],["expected.html","Expected topics","संभावित टॉपिक"],["flashcards.html","Flashcards","फ्लैशकार्ड"]]],
+    ["practice","Practice","अभ्यास",[["daily.html","Daily quiz and tracker","दैनिक क्विज़ और ट्रैकर"],["gs-tests.html","GS tests","सामान्य अध्ययन टेस्ट"],["mock-tests.html","CSAT mocks","सीसैट मॉक"],["full-mocks.html","Full-length mocks","पूर्ण मॉक टेस्ट"],["past-papers.html","Past papers","पिछले प्रश्नपत्र"]]],
+    ["news","News","समाचार",[["current-affairs.html","Current affairs","करेंट अफेयर्स"],["exam-updates.html","Exam updates","परीक्षा अपडेट"],["hindu.html","The Hindu and editorials","द हिंदू और संपादकीय"]]]
+  ];
   var here=location.pathname.split("/").pop()||"index.html";
   var nav=document.createElement("nav");nav.className="nav";
-  var links=pages.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===here?' class="on"':'')+'>'+L(p[1],p[2])+'</a>'}).join("");
-  nav.innerHTML='<div class="nav-in"><a class="brand" href="index.html">MPPSC <span>Prelims 2027</span></a><div class="links">'+links+'</div><div class="lang" role="group" aria-label="Language / भाषा"><button data-l="en">EN</button><button data-l="hi" lang="hi">हिन्दी</button><button data-l="both">EN + हिं</button></div><button class="theme" id="themeBtn" aria-label="Switch light or dark">◐</button></div>';
+  var links='<a href="index.html"'+(here==="index.html"?' class="on"':'')+'>'+L("Home","होम")+'</a>'+
+    '<a href="daily.html"'+(here==="daily.html"?' class="on"':'')+'>'+L("Daily quiz","दैनिक क्विज़")+'</a>'+
+    groups.map(function(g){var on=g[3].some(function(p){return p[0]===here});return '<button class="grp'+(on?' on':'')+'" data-g="'+g[0]+'" aria-expanded="false">'+L(g[1],g[2])+' <span aria-hidden="true">▾</span></button>'}).join("");
+  var panels=groups.map(function(g){return '<div class="menu" id="menu-'+g[0]+'" hidden><div class="menu-in">'+g[3].map(function(p){return '<a href="'+p[0]+'"'+(p[0]===here?' class="on"':'')+'>'+L(p[1],p[2])+'</a>'}).join("")+'</div></div>'}).join("");
+  nav.innerHTML='<div class="nav-in"><a class="brand" href="index.html">MPPSC <span>Prelims 2027</span></a><div class="links">'+links+'</div><div class="lang" role="group" aria-label="Language / भाषा"><button data-l="en">EN</button><button data-l="hi" lang="hi">हिन्दी</button><button data-l="both">EN + हिं</button></div><button class="theme" id="themeBtn" aria-label="Switch light or dark">◐</button></div>'+panels;
   document.body.insertBefore(nav,document.body.firstChild);
+  nav.querySelectorAll(".grp").forEach(function(b){b.onclick=function(e){e.stopPropagation();var m=document.getElementById("menu-"+b.dataset.g),open=m.hidden;
+    nav.querySelectorAll(".menu").forEach(function(x){x.hidden=true});nav.querySelectorAll(".grp").forEach(function(x){x.setAttribute("aria-expanded","false")});
+    if(open){m.hidden=false;b.setAttribute("aria-expanded","true")}}});
+  document.addEventListener("click",function(e){if(!nav.contains(e.target)){nav.querySelectorAll(".menu").forEach(function(x){x.hidden=true});nav.querySelectorAll(".grp").forEach(function(x){x.setAttribute("aria-expanded","false")})}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")nav.querySelectorAll(".menu").forEach(function(x){x.hidden=true})});
   nav.querySelectorAll(".lang button").forEach(function(b){
     b.classList.toggle("on",b.dataset.l===lang);
     b.onclick=function(){lang=b.dataset.l;root.setAttribute("data-lang",lang);localStorage.setItem("lang",lang);

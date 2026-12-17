@@ -119,3 +119,6 @@ var GS_TESTS=[
     var o=q.o,oh=q.oh;q.o=idx.map(function(k){return o[k]});if(oh)q.oh=idx.map(function(k){return oh[k]});q.a=idx.indexOf(q.a);
   })});
 })();
+
+// Topic of each question, for the tracker
+(function(){var TAGS={"gs1": ["mp-hist", "mp-geo", "mp-geo", "mp-geo", "mp-geo", "mp-hist", "mp-hist", "mp-hist", "mp-geo", "mp-geo", "mp-culture", "mp-hist", "mp-hist", "mp-geo", "mp-geo", "mp-geo", "mp-tribe", "mp-tribe", "mp-culture", "mp-culture", "mp-geo", "mp-geo", "mp-geo", "mp-geo", "mp-culture"], "gs2": ["hist", "hist", "hist", "hist", "hist", "hist", "hist", "hist", "hist", "hist", "hist", "hist", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity", "polity"], "gs3": ["geo", "geo", "geo", "geo", "geo", "geo", "geo", "geo", "economy", "economy", "economy", "economy", "economy", "science", "science", "science", "science", "science", "science", "science", "env", "env", "env", "env", "geo"], "gs4": ["current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current", "current"]};GS_TESTS.forEach(function(t){(TAGS[t.id]||[]).forEach(function(c,i){if(t.questions[i])t.questions[i].t=c})})})();
