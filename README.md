@@ -20,13 +20,20 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 | `schedule.html` | Weekday and weekend timetables around a full-time job, with a daily checklist |
 | `mp-gk.html` | Madhya Pradesh history, geography, rivers, wildlife, economy, tribes and culture |
 | `static-gk.html` | India history, geography, polity, economy, science, environment, ICT |
-| `current-affairs.html` | MP, national and world current affairs, December 2025 to December 2026 |
+| `current-affairs.html` | MP, national and world current affairs, December 2025 to 17 December 2026 |
 | `expected.html` | Topic weightage, hot topics and likely questions |
 | `csat.html` | CSAT methods, shortcuts and must-know tables |
 | `gs-tests.html` | Four GS Paper 1 practice tests (100 questions) |
 | `mock-tests.html` | Two CSAT mocks (50 questions) |
+| `full-mocks.html` | Full-length 100-question GS and CSAT papers, 2 hours each |
+| `daily.html` | Daily 10-question quiz and a tracker of scores, streak and topic accuracy |
+| `past-papers.html` | What recent MPPSC prelims asked, by topic, with practice questions |
+| `flashcards.html` | 191 MP GK and static GK flashcards |
+| `ncert.html` | Chapter-wise notes on 12 NCERT books, linking to NCERT's official site |
+| `exam-updates.html` | Notification status, dates, pattern, exam-day rules, cut-offs |
+| `hindu.html` | Links to The Hindu's e-paper and editorials, a reading method, and an editorial analysis section (`assets/editorials.js`, empty for now) |
 
-Tests run in the browser, keep your best score on your device, and work in exam mode (timer) or practice mode (instant answers).
+Tests run in the browser, keep your scores on your device, and work in exam mode (timer) or practice mode (instant answers).
 
 ## Open it
 
@@ -37,3 +44,5 @@ Download or clone the repository and open `index.html` in any browser. No build 
 - The official MPPSC site could not be read when this was built, so exam facts come from news and coaching sources and are marked tentative.
 - Current affairs items marked "check" came from a single secondary source.
 - No study plan can promise a rank. This site aims to make sure the basics, MP GK and current affairs are covered and practised.
+- The Hindu's e-paper is paid, copyrighted content, so the site links to it and does not host it.
+- NCERT notes are our own summaries; the books are free on ncert.nic.in.
