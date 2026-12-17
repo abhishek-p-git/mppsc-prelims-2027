@@ -31,7 +31,7 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 | `flashcards.html` | 191 MP GK and static GK flashcards |
 | `ncert.html` | Chapter-wise notes on 12 NCERT books, linking to NCERT's official site |
 | `exam-updates.html` | Notification status, dates, pattern, exam-day rules, cut-offs |
-| `hindu.html` | Links to The Hindu's e-paper and editorials, a reading method, and an editorial analysis section (`assets/editorials.js`, empty for now) |
+| `hindu.html` | Links to The Hindu's e-paper and editorials, a reading method, and a date-wise daily analysis archive (`assets/editorials.js`, one entry per day, our own words only) |
 
 Tests run in the browser, keep your scores on your device, and work in exam mode (timer) or practice mode (instant answers).
 
