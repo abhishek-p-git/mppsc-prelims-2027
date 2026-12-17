@@ -1,16 +1,19 @@
-// Quiz engine: +3 for correct, -1 for wrong, 0 for unattempted (MPPSC 2027 pattern)
+// Quiz engine: +3 for correct, -1 for wrong, 0 for unattempted (MPPSC 2027 pattern). English and Hindi.
 function runQuizPage(TESTS, rootId){
   var root=document.getElementById(rootId), timerId=null;
   function key(t){return "best:"+t.id}
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+  function L(en,hi){return hi?'<span class="en" lang="en">'+en+'</span><span class="hi" lang="hi">'+hi+'</span>':en}
+  function E(en,hi){return L(esc(en),hi?esc(hi):hi)}
+  function both(en,hi){var l=document.documentElement.getAttribute("data-lang");return l==="hi"?hi:l==="en"?en:en+"\n"+hi}
   function picker(){
     clearInterval(timerId);
     var h='<div class="picker">';
     TESTS.forEach(function(t,i){
       var best=localStorage.getItem(key(t));
-      h+='<div class="card"><span class="pill blue">'+t.questions.length+' questions · '+t.minutes+' min</span>'+(best?'<span class="pill green">Best: '+best+'</span>':'')+
-         '<h3 style="margin-top:8px">'+esc(t.title)+'</h3><p class="muted small">'+esc(t.desc)+'</p>'+
-         '<button class="btn" data-i="'+i+'">Start test</button> <button class="btn ghost" data-p="'+i+'">Practise (instant answers)</button></div>';
+      h+='<div class="card"><span class="pill blue">'+t.questions.length+' '+L("questions","प्रश्न")+' · '+t.minutes+' '+L("min","मिनट")+'</span>'+(best?'<span class="pill green">'+L("Best","सर्वश्रेष्ठ")+': '+best+'</span>':'')+
+         '<h3 style="margin-top:8px">'+E(t.title,t.titleh)+'</h3><p class="muted small">'+E(t.desc,t.desch)+'</p>'+
+         '<button class="btn" data-i="'+i+'">'+L("Start test","टेस्ट शुरू करें")+'</button> <button class="btn ghost" data-p="'+i+'">'+L("Practise (instant answers)","अभ्यास (तुरंत उत्तर)")+'</button></div>';
     });
     root.innerHTML=h+'</div>';
     root.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){start(TESTS[+b.dataset.i],false)}});
@@ -18,17 +21,17 @@ function runQuizPage(TESTS, rootId){
   }
   function start(t,practice){
     var ans={}, left=t.minutes*60, done=false;
-    var h='<div class="quiz-bar"><b>'+esc(t.title)+'</b><span class="timer" id="tm"></span><span id="cnt" class="small muted"></span>'+
-      '<span><button class="btn ghost" id="back">All tests</button> '+(practice?'':'<button class="btn" id="sub">Submit</button>')+'</span></div><div id="qs"></div><div id="res"></div>';
+    var h='<div class="quiz-bar"><b>'+E(t.title,t.titleh)+'</b><span class="timer" id="tm"></span><span id="cnt" class="small muted"></span>'+
+      '<span><button class="btn ghost" id="back">'+L("All tests","सभी टेस्ट")+'</button> '+(practice?'':'<button class="btn" id="sub">'+L("Submit","जमा करें")+'</button>')+'</span></div><div id="qs"></div><div id="res"></div>';
     root.innerHTML=h;
     var qs=document.getElementById("qs"), out="";
     t.questions.forEach(function(q,i){
-      out+='<div class="q" id="q'+i+'"><div class="qn">Question '+(i+1)+'</div><div class="qt">'+esc(q.q)+'</div>';
-      q.o.forEach(function(o,j){out+='<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="r'+i+'" value="'+j+'"><span>('+"abcd"[j]+') '+esc(o)+'</span></label>'});
-      out+='<div class="exp"><b>Answer: ('+"abcd"[q.a]+')</b> '+esc(q.e||"")+'</div></div>';
+      out+='<div class="q" id="q'+i+'"><div class="qn">'+L("Question "+(i+1),"प्रश्न "+(i+1))+'</div><div class="qt">'+E(q.q,q.qh)+'</div>';
+      q.o.forEach(function(o,j){out+='<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="r'+i+'" value="'+j+'"><span>('+"abcd"[j]+') '+E(o,q.oh&&q.oh[j]!==o?q.oh[j]:null)+'</span></label>'});
+      out+='<div class="exp"><b>'+L("Answer","उत्तर")+': ('+"abcd"[q.a]+')</b> '+E(q.e||"",q.eh)+'</div></div>';
     });
     qs.innerHTML=out;
-    function count(){document.getElementById("cnt").textContent=Object.keys(ans).length+"/"+t.questions.length+" answered"}
+    function count(){document.getElementById("cnt").innerHTML=Object.keys(ans).length+"/"+t.questions.length+" "+L("answered","हल किए")}
     count();
     qs.querySelectorAll("input[type=radio]").forEach(function(r){r.onchange=function(){
       if(done)return; var i=+r.name.slice(1); ans[i]=+r.value; count();
@@ -37,11 +40,11 @@ function runQuizPage(TESTS, rootId){
     function mark(i){var q=t.questions[i],el=document.getElementById("q"+i);el.classList.add("revealed");
       document.getElementById("o"+i+"_"+q.a).classList.add("correct");
       if(ans[i]!==undefined&&ans[i]!==q.a)document.getElementById("o"+i+"_"+ans[i]).classList.add("wrong");}
-    document.getElementById("back").onclick=function(){if(done||confirm("Leave this test? Your answers will be lost."))picker()};
+    document.getElementById("back").onclick=function(){if(done||confirm(both("Leave this test? Your answers will be lost.","टेस्ट छोड़ें? आपके उत्तर मिट जाएँगे।")))picker()};
     var tm=document.getElementById("tm");
-    function tick(){if(practice){tm.textContent="Practice";return}var m=Math.floor(left/60),s=left%60;tm.textContent=m+":"+(s<10?"0":"")+s;if(left<=0){submit();return}left--;}
+    function tick(){if(practice){tm.innerHTML=L("Practice","अभ्यास");return}var m=Math.floor(left/60),s=left%60;tm.textContent=m+":"+(s<10?"0":"")+s;if(left<=0){submit();return}left--;}
     tick(); if(!practice)timerId=setInterval(tick,1000);
-    if(!practice)document.getElementById("sub").onclick=function(){if(confirm("Submit the test now?"))submit()};
+    if(!practice)document.getElementById("sub").onclick=function(){if(confirm(both("Submit the test now?","टेस्ट अभी जमा करें?")))submit()};
     function submit(){
       if(done)return; done=true; clearInterval(timerId);
       var c=0,w=0; t.questions.forEach(function(q,i){if(ans[i]===undefined)return; if(ans[i]===q.a)c++; else w++; });
@@ -50,11 +53,11 @@ function runQuizPage(TESTS, rootId){
       var n=t.questions.length, score=3*c-w, max=3*n, pct=Math.round(score/max*1000)/10;
       var best=parseInt(localStorage.getItem(key(t)),10); if(isNaN(best))best=-1e9; if(score>best)localStorage.setItem(key(t),score+"/"+max);
       var accuracy=(c+w)?Math.round(c/(c+w)*100):0;
-      var verdict=pct>=40?'<span class="pill green">Above the 40% qualifying line</span>':'<span class="pill red">Below the 40% qualifying line</span>';
+      var verdict=pct>=40?'<span class="pill green">'+L("Above the 40% qualifying line","40% क्वालिफाइंग रेखा से ऊपर")+'</span>':'<span class="pill red">'+L("Below the 40% qualifying line","40% क्वालिफाइंग रेखा से नीचे")+'</span>';
       document.getElementById("sub").disabled=true;
-      document.getElementById("res").innerHTML='<div class="card result" style="margin-top:20px"><p class="eyebrow">Your result</p><div class="stat">'+score+' / '+max+'</div><p class="muted">'+pct+'%</p>'+verdict+
-        '<div class="stats" style="margin-top:16px"><div class="card"><div class="stat" style="font-size:32px;color:var(--green)">'+c+'</div><span class="small">Correct (+'+(3*c)+')</span></div><div class="card"><div class="stat" style="font-size:32px;color:var(--red)">'+w+'</div><span class="small">Wrong (−'+w+')</span></div><div class="card"><div class="stat" style="font-size:32px">'+(n-c-w)+'</div><span class="small">Skipped (0)</span></div><div class="card"><div class="stat" style="font-size:32px">'+accuracy+'%</div><span class="small">Accuracy</span></div></div>'+
-        '<p class="small muted" style="margin-top:14px">Rule of thumb under −1 marking: if you can cut one option, guessing is worth it on average (3 × 1/3 − 1 × 2/3 = +0.33). With zero idea, a pure guess averages 0, so skip.</p><button class="btn" onclick="scrollTo(0,0)">Review answers above</button></div>';
+      document.getElementById("res").innerHTML='<div class="card result" style="margin-top:20px"><p class="eyebrow">'+L("Your result","आपका परिणाम")+'</p><div class="stat">'+score+' / '+max+'</div><p class="muted">'+pct+'%</p>'+verdict+
+        '<div class="stats" style="margin-top:16px"><div class="card"><div class="stat" style="font-size:32px;color:var(--green)">'+c+'</div><span class="small">'+L("Correct","सही")+' (+'+(3*c)+')</span></div><div class="card"><div class="stat" style="font-size:32px;color:var(--red)">'+w+'</div><span class="small">'+L("Wrong","गलत")+' (−'+w+')</span></div><div class="card"><div class="stat" style="font-size:32px">'+(n-c-w)+'</div><span class="small">'+L("Skipped","छोड़े")+' (0)</span></div><div class="card"><div class="stat" style="font-size:32px">'+accuracy+'%</div><span class="small">'+L("Accuracy","सटीकता")+'</span></div></div>'+
+        '<p class="small muted" style="margin-top:14px">'+L("Rule of thumb under −1 marking: if you can cut one option, guessing is worth it on average (3 × 1/3 − 1 × 2/3 = +0.33). With zero idea, a pure guess averages 0, so skip.","−1 अंकन में मोटा नियम: एक विकल्प काट सकें तो अनुमान औसतन फायदेमंद है (3 × 1/3 − 1 × 2/3 = +0.33)। बिल्कुल पता न हो तो अंधा अनुमान औसतन 0 देता है, इसलिए छोड़ दें।")+'</p><button class="btn" onclick="scrollTo(0,0)">'+L("Review answers above","ऊपर उत्तर देखें")+'</button></div>';
       document.getElementById("res").scrollIntoView({behavior:"smooth"});
     }
   }

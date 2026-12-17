@@ -120,3 +120,18 @@ footer{text-align:center;color:var(--text-3);font-size:13px;padding:48px 20px 60
 .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);border:1px solid var(--line);padding:12px 14px;border-radius:12px;font-size:15px;overflow-x:auto;white-space:pre}
 @media print{.nav,.theme,.quiz-bar{display:none}body{background:#fff}}
+
+/* Language: EN, हिन्दी, or both (EN + हिं). Set on <html data-lang>. */
+:lang(hi){font-family:-apple-system,BlinkMacSystemFont,"Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif}
+html[data-lang=en] .hi{display:none}
+html[data-lang=hi] .en{display:none}
+html[data-lang=both] .hi{display:block;margin-top:.25em;font-size:.94em;color:var(--text-2);font-weight:inherit}
+html[data-lang=both] h1 .hi{font-size:.62em;line-height:1.25;margin-top:.35em}
+html[data-lang=both] h2 .hi,html[data-lang=both] h3 .hi{font-size:.8em}
+html[data-lang=both] .btn .hi,html[data-lang=both] .toc a .hi,html[data-lang=both] .pill .hi,html[data-lang=both] .qn .hi,html[data-lang=both] .quiz-bar .hi,html[data-lang=both] .countdown span .hi{display:inline;margin:0;font-size:inherit;color:inherit}
+html[data-lang=both] .btn .hi::before,html[data-lang=both] .toc a .hi::before,html[data-lang=both] .pill .hi::before,html[data-lang=both] .qn .hi::before,html[data-lang=both] .quiz-bar .hi::before,html[data-lang=both] .countdown span .hi::before{content:" · "}
+html[data-lang=both] .links .hi{display:none}
+.lang{display:flex;background:var(--line);border-radius:980px;padding:2px;gap:2px;flex-shrink:0}
+.lang button{border:0;background:transparent;color:var(--text-2);font:inherit;font-size:12px;padding:4px 9px;border-radius:980px;cursor:pointer;white-space:nowrap}
+.lang button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:760px){.lang{margin-left:auto}.theme{margin-left:0}}

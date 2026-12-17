@@ -1,6 +1,8 @@
 # MPPSC Prelims 2027 prep site
 
-A small, private study site for the MPPSC State Service Preliminary Exam 2027. Prelims only: no mains or interview material.
+A small study site for the MPPSC State Service Preliminary Exam 2027. Prelims only: no mains or interview material.
+
+Every page is in English and Hindi. The switch at the top (EN, हिन्दी, EN + हिं) shows one language or both, and the choice is remembered on that device. The GS and CSAT tests show each question, option and explanation in both languages too.
 
 ## Exam at a glance
 
