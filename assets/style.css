@@ -168,3 +168,4 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 table.t th{color:var(--text-2);font-weight:600}
 .tbl-wrap{overflow-x:auto}
+tr.weak td{background:rgba(255,59,48,.06)}

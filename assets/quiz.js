@@ -5,7 +5,7 @@ function runQuizPage(TESTS, rootId, opts){
   function key(t){return "best:"+t.id}
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
   function L(en,hi){return hi?'<span class="en" lang="en">'+en+'</span><span class="hi" lang="hi">'+hi+'</span>':en}
-  function E(en,hi){return L(esc(en),hi?esc(hi):hi)}
+  function E(en,hi){return L(esc(en),hi&&hi!==en?esc(hi):null)}
   function both(en,hi){var l=document.documentElement.getAttribute("data-lang");return l==="hi"?hi:l==="en"?en:en+"\n"+hi}
   function picker(){
     clearInterval(timerId);
@@ -46,6 +46,15 @@ function runQuizPage(TESTS, rootId, opts){
     function tick(){if(practice){tm.innerHTML=L("Practice","अभ्यास");return}var m=Math.floor(left/60),s=left%60;tm.textContent=m+":"+(s<10?"0":"")+s;if(left<=0){submit();return}left--;}
     tick(); if(!practice)timerId=setInterval(tick,1000);
     document.getElementById("sub").onclick=function(){if(practice||confirm(both("Submit the test now?","टेस्ट अभी जमा करें?")))submit()};
+    function topicTable(tp){
+      if(!tp)return "";var ks=Object.keys(tp);if(ks.length<2)return "";
+      var T=(typeof TOPICS!=="undefined")?TOPICS:{};
+      ks.sort(function(a,b){var x=tp[a],y=tp[b];return (x[0]/x[2])-(y[0]/y[2])||(y[2]-x[2])});
+      var rows=ks.map(function(k,i){var v=tp[k],nm=T[k]||[k,k],wr=v[1]-v[0],net=3*v[0]-wr,acc=v[1]?Math.round(v[0]/v[1]*100):0,weak=i<3&&v[0]<v[2];
+        return '<tr'+(weak?' class="weak"':'')+'><td>'+L(esc(nm[0]),esc(nm[1]))+(weak?' <span class="pill red">'+L("Revise","दोहराएँ")+'</span>':'')+'</td><td>'+v[0]+' / '+v[2]+'</td><td>'+(v[2]-v[1])+'</td><td>'+acc+'%</td><td>'+(net>0?'+':'')+net+'</td></tr>'}).join("");
+      return '<h3 style="margin-top:22px">'+L("Topic-wise result, weakest first","विषय-वार परिणाम, सबसे कमज़ोर पहले")+'</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>'+L("Topic","विषय")+'</th><th>'+L("Right / asked","सही / पूछे")+'</th><th>'+L("Skipped","छोड़े")+'</th><th>'+L("Accuracy","सटीकता")+'</th><th>'+L("Marks","अंक")+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+        '<p class="small muted">'+L("Start your next revision with the topics marked Revise. The revision sheets page has one page for each.","अगला रिवीज़न “दोहराएँ” वाले विषयों से शुरू करें। रिवीज़न शीट पेज पर हर विषय का एक पेज है।")+' <a href="revision.html">'+L("Open revision sheets","रिवीज़न शीट खोलें")+'</a></p>';
+    }
     function submit(){
       if(done)return; done=true; clearInterval(timerId);
       var c=0,w=0; t.questions.forEach(function(q,i){if(ans[i]===undefined)return; if(ans[i]===q.a)c++; else w++; });
@@ -63,6 +72,7 @@ function runQuizPage(TESTS, rootId, opts){
       document.getElementById("sub").disabled=true;
       document.getElementById("res").innerHTML='<div class="card result" style="margin-top:20px"><p class="eyebrow">'+L("Your result","आपका परिणाम")+'</p><div class="stat">'+score+' / '+max+'</div><p class="muted">'+pct+'%</p>'+verdict+
         '<div class="stats" style="margin-top:16px"><div class="card"><div class="stat" style="font-size:32px;color:var(--green)">'+c+'</div><span class="small">'+L("Correct","सही")+' (+'+(3*c)+')</span></div><div class="card"><div class="stat" style="font-size:32px;color:var(--red)">'+w+'</div><span class="small">'+L("Wrong","गलत")+' (−'+w+')</span></div><div class="card"><div class="stat" style="font-size:32px">'+(n-c-w)+'</div><span class="small">'+L("Skipped","छोड़े")+' (0)</span></div><div class="card"><div class="stat" style="font-size:32px">'+accuracy+'%</div><span class="small">'+L("Accuracy","सटीकता")+'</span></div></div>'+
+        topicTable(tp)+
         '<p class="small muted" style="margin-top:14px">'+L("Rule of thumb under −1 marking: if you can cut one option, guessing is worth it on average (3 × 1/3 − 1 × 2/3 = +0.33). With zero idea, a pure guess averages 0, so skip.","−1 अंकन में मोटा नियम: एक विकल्प काट सकें तो अनुमान औसतन फायदेमंद है (3 × 1/3 − 1 × 2/3 = +0.33)। बिल्कुल पता न हो तो अंधा अनुमान औसतन 0 देता है, इसलिए छोड़ दें।")+'</p><button class="btn" onclick="scrollTo(0,0)">'+L("Review answers above","ऊपर उत्तर देखें")+'</button></div>';
       document.getElementById("res").scrollIntoView({behavior:"smooth"});
     }
