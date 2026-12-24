@@ -5,7 +5,7 @@
   function L(en,hi){return '<span class="en" lang="en">'+en+'</span><span class="hi" lang="hi">'+hi+'</span>'}
   window.L=L;
   var groups=[
-    ["study","Study","पढ़ाई",[["plan.html","Plan","योजना"],["sprint.html","30-day sprint","30 दिन की योजना"],["revision.html","Revision sheets","रिवीज़न शीट"],["notes.html","Syllabus notes","पाठ्यक्रम नोट्स"],["facts.html","Fact bank","तथ्य बैंक"],["schedule.html","Daily schedule","दैनिक समय-सारिणी"],["mp-gk.html","MP GK","मध्य प्रदेश जीके"],["static-gk.html","Static GK","स्थिर जीके"],["ncert.html","NCERT notes","एनसीईआरटी नोट्स"],["csat.html","CSAT tricks","सीसैट ट्रिक्स"],["expected.html","Expected topics","संभावित टॉपिक"],["flashcards.html","Flashcards","फ्लैशकार्ड"]]],
+    ["study","Study","पढ़ाई",[["plan.html","Plan","योजना"],["sprint.html","Revision sprint","रिवीज़न योजना"],["revision.html","Revision sheets","रिवीज़न शीट"],["notes.html","Syllabus notes","पाठ्यक्रम नोट्स"],["facts.html","Fact bank","तथ्य बैंक"],["schedule.html","Daily schedule","दैनिक समय-सारिणी"],["mp-gk.html","MP GK","मध्य प्रदेश जीके"],["static-gk.html","Static GK","स्थिर जीके"],["ncert.html","NCERT notes","एनसीईआरटी नोट्स"],["csat.html","CSAT tricks","सीसैट ट्रिक्स"],["expected.html","Expected topics","संभावित टॉपिक"],["flashcards.html","Flashcards","फ्लैशकार्ड"]]],
     ["practice","Practice","अभ्यास",[["daily.html","Daily quiz and tracker","दैनिक क्विज़ और ट्रैकर"],["gs-tests.html","GS tests","सामान्य अध्ययन टेस्ट"],["mock-tests.html","CSAT mocks","सीसैट मॉक"],["full-mocks.html","Full-length mocks","पूर्ण मॉक टेस्ट"],["past-papers.html","Past papers","पिछले प्रश्नपत्र"]]],
     ["news","News","समाचार",[["current-affairs.html","Current affairs","करेंट अफेयर्स"],["mp-2026.html","MP 2026 in review","म.प्र. 2026 की समीक्षा"],["exam-updates.html","Exam updates","परीक्षा अपडेट"],["hindu.html","The Hindu and editorials","द हिंदू और संपादकीय"]]]
   ];
@@ -34,11 +34,11 @@
     var next=dark?"light":"dark";document.documentElement.setAttribute("data-theme",next);localStorage.setItem("theme",next);
   };
   var f=document.createElement("footer");
-  f.innerHTML=L('MPPSC State Service Prelims 2027 · Personal study site · Exam date is tentative (MPPSC calendar, 20 Nov 2026). Always check mppsc.mp.gov.in for the official notice.','एमपीपीएससी राज्य सेवा प्रारंभिक परीक्षा 2027 · निजी अध्ययन साइट · परीक्षा तिथि संभावित है (एमपीपीएससी कैलेंडर, 20 नवंबर 2026)। आधिकारिक सूचना के लिए हमेशा mppsc.mp.gov.in देखें।');
+  f.innerHTML=L('MPPSC State Service Prelims 2027 · Personal study site · Prelims on Sunday 7 February 2027 (Advertisement 15/2026, as reported on 24 Dec 2026). Always check mppsc.mp.gov.in for the official notice.','एमपीपीएससी राज्य सेवा प्रारंभिक परीक्षा 2027 · निजी अध्ययन साइट · प्रारंभिक परीक्षा रविवार 7 फ़रवरी 2027 (विज्ञापन 15/2026, 24 दिसंबर 2026 की रिपोर्टों के अनुसार)। आधिकारिक सूचना के लिए हमेशा mppsc.mp.gov.in देखें।');
   document.body.appendChild(f);
   // Countdown
   var cd=document.getElementById("countdown");
-  if(cd){var target=new Date("2027-01-24T10:00:00+05:30");
+  if(cd){var target=new Date("2027-02-07T10:30:00+05:30");
     function tick(){var ms=target-new Date();if(ms<0)ms=0;var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
       cd.innerHTML='<div><b>'+d+'</b><span>'+L("days","दिन")+'</span></div><div><b>'+h+'</b><span>'+L("hours","घंटे")+'</span></div><div><b>'+m+'</b><span>'+L("minutes","मिनट")+'</span></div>';}
     tick();setInterval(tick,30000);}
