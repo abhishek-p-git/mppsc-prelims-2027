@@ -32,3 +32,7 @@
   box.innerHTML='<div class="'+C.row+'" style="margin:8px 0 16px;align-items:center"><label class="'+C.small+'" for="edpick">'+sp(["Go to date","तिथि पर जाएँ"])+'</label> <select id="edpick" style="font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit">'+opts+'</select> <span class="'+C.small+' '+C.muted+'">'+sp([D.length+" days",D.length+" दिन"])+'</span></div>'+D.map(day).join('');
   document.getElementById('edpick').addEventListener('change',function(){var el=document.getElementById('d-'+this.value);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}});
 })();
+
+/* Open the date named in the address (for links from search), e.g. hindu.html#d-2026-12-18 */
+(function(){function go(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView();}}
+if(document.readyState==="complete")setTimeout(go,50);else window.addEventListener("load",function(){setTimeout(go,50);});window.addEventListener("hashchange",go);})();
