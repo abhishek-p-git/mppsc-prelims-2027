@@ -188,3 +188,6 @@ tr.weak td{background:rgba(255,59,48,.06)}
   .fbar .chips::-webkit-scrollbar{display:none}
 }
 .quiz-bar{top:var(--navh,52px)}
+/* The Filters button stays on one line in every language mode */
+.ftog .en,.ftog .hi{display:inline!important;margin:0!important;font-size:inherit!important;color:inherit!important}
+html[data-lang=both] .ftog .hi::before{content:" · "}
