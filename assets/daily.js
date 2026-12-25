@@ -9,7 +9,7 @@
   function pick(a,k,r){var c=a.slice(),o=[];while(o.length<k&&c.length){o.push(c.splice(Math.floor(r()*c.length),1)[0])}return o}
   var today=dayKey(new Date());
   var r=rng("mppsc-"+today);
-  var gs=pool([window.GS_TESTS,window.PYQ_TESTS,window.FULL_GS]);
+  var gs=pool([window.GS_TESTS,window.PYQ_TESTS,window.PYQ_REAL,window.FULL_GS]);
   var cs=pool([window.CSAT_TESTS,window.FULL_CSAT]);
   var qs=pick(gs,7,r).concat(pick(cs,3,r));
   var test={id:"daily-"+today,title:"Daily quiz · "+today,titleh:"दैनिक क्विज़ · "+today,
