@@ -6,7 +6,8 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 
 ## Exam at a glance
 
-- **Date:** 24 January 2027 (tentative, from the MPPSC calendar released 20 November 2026). A special prelims is listed for 2 May 2027. The 2027 notification was not out as of 16 December 2026, so check mppsc.mp.gov.in.
+- **Date:** Sunday 7 February 2027 (State Service Exam 2027 notification of 24 December 2026, as reported by news sites; check mppsc.mp.gov.in). Paper 1 10:30 am to 12:30 pm, Paper 2 2:45 to 4:45 pm. Applications 26 December 2026 to 8 January 2027.
+- **Unreserved target:** about 225 of 300 in Paper 1, an estimate from past unreserved cut-offs, not an official figure.
 - **Papers:** Paper 1 General Studies and Paper 2 General Aptitude Test (CSAT), 100 questions each, 2 hours each, 300 marks each.
 - **Marking:** +3 for a right answer, −1 for a wrong one, 0 if skipped.
 - **Paper 2 is qualifying:** 40% for general category, 30% for SC, ST, OBC, EWS and PwD. Merit is decided by Paper 1.
@@ -16,7 +17,7 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 | Page | What it holds |
 |---|---|
 | `index.html` | Countdown, exam pattern, syllabus and links to everything |
-| `plan.html` | Five-week plan from 17 December 2026 to the exam, with weekly targets |
+| `plan.html` | Plan from 17 December 2026 to the exam on 7 February 2027, with weekly targets |
 | `schedule.html` | Weekday and weekend timetables around a full-time job, with a daily checklist |
 | `mp-gk.html` | Madhya Pradesh history, geography, rivers, wildlife, economy, tribes and culture |
 | `static-gk.html` | India history, geography, polity, economy, science, environment, ICT |
@@ -31,6 +32,17 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 | `flashcards.html` | 191 MP GK and static GK flashcards |
 | `ncert.html` | Chapter-wise notes on 12 NCERT books, linking to NCERT's official site |
 | `exam-updates.html` | Notification status, dates, pattern, exam-day rules, cut-offs |
+| `sprint.html` | Day-by-day revision sprint to 5 February 2027 |
+| `revision.html` | One-page revision sheets for each subject |
+| `notes.html` | Notes for the full prelims syllabus, with ticks |
+| `mp-2026.html` | MP current affairs 2026 in review |
+| `ca-oneliners.html` | Current affairs one-liners with dates and source counts |
+| `weekly.html` | Weekly current affairs one-liners and quiz until 7 February 2027 (data in `mppsc-build`, see below) |
+| `gk-oneliners.html` | Static GK one-liners |
+| `facts.html` | 500-fact bank |
+| `mistakes.html` | Mistake book: every wrong answer comes back until you get it right |
+| `maps.html` | MP maps of districts, parks, rivers and tribes with a tap-to-locate quiz |
+| `search.html` | Search across the whole site |
 | `hindu.html` | Links to The Hindu's e-paper and editorials, a reading method, and a date-wise daily analysis archive (`assets/editorials.js`, one entry per day, our own words only) |
 
 Tests run in the browser, keep your scores on your device, and work in exam mode (timer) or practice mode (instant answers).
