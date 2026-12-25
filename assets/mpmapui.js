@@ -30,7 +30,7 @@
   function tint(){M.districts.forEach(function(d){byName[d.n].setAttribute("class","dist")});
     if(layer==="tribes"&&!quiz&&curTribe!=null){LY.tribes[curTribe].d.forEach(function(n){byName[n].setAttribute("class","dist tr")})}}
   var curTribe=0;
-  function show(msg){info.innerHTML=msg}
+  function show(msg){if(quiz){var f=document.getElementById("qfb");if(f){f.innerHTML=msg;return}}info.innerHTML=msg}
   function render(){
     drawRivers(layer==="rivers");drawPoints(layer==="parks"?LY.parks:layer==="places"?LY.places:[],layer==="parks"||layer==="places");tint();labels();
     var tb=document.getElementById("tribebtns");tb.style.display=(layer==="tribes"&&!quiz)?"":"none";
@@ -64,14 +64,15 @@
     if(kind==="parks"||kind==="places"){var l=LY[kind];return shuffle(l.slice()).slice(0,10).map(function(o){return {k:"p",ok:[o.n],t:o}})}
     if(kind==="tribes")return shuffle(LY.tribes.slice()).map(function(t){return {k:"d",ok:t.d,t:t,any:1}});
   }
-  function startQuiz(){var kind=layer;quiz={kind:kind,qs:makeQs(kind),i:0,right:0,lock:false};render();ask();
+  function startQuiz(){var kind=layer;quiz={kind:kind,qs:makeQs(kind),i:0,right:0,lock:false};render();ask();info.innerHTML="";
+    try{var y=document.getElementById("maptools").getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||56)-6;window.scrollTo(0,Math.max(0,y))}catch(e){}
     document.getElementById("qstart").style.display="none";document.getElementById("qstop").style.display="";}
   function stopQuiz(){quiz=null;render();qbox.innerHTML="";document.getElementById("qstart").style.display="";document.getElementById("qstop").style.display="none";
     [].forEach.call(svg.querySelectorAll(".ok,.bad"),function(x){x.classList.remove("ok");x.classList.remove("bad")});show("")}
   function ask(){var q=quiz.qs[quiz.i];quiz.lock=false;
     [].forEach.call(svg.querySelectorAll(".ok,.bad,.sel"),function(x){x.classList.remove("ok");x.classList.remove("bad");x.classList.remove("sel")});
     var what=q.any?L("Tap a district where the "+q.t.n+" live","वह ज़िला टैप करें जहाँ "+q.t.h+" रहते हैं"):L("Tap "+q.t.n,q.t.h+" पर टैप करें");
-    qbox.innerHTML='<div class="mq"><span class="pill blue">'+(quiz.i+1)+' / '+quiz.qs.length+'</span> <b>'+what+'</b> <span class="muted small">'+L("Score","स्कोर")+': '+quiz.right+'</span></div>';show("");}
+    qbox.innerHTML='<div class="mq"><span class="pill blue">'+(quiz.i+1)+' / '+quiz.qs.length+'</span> <span class="pill green">✓ '+quiz.right+'</span> <b>'+what+'</b><div id="qfb" class="small"></div></div>';}
   function mark(q,good,t){
     if(q.k==="d"){q.ok.forEach(function(n){byName[n].classList.add("ok")});if(!good&&t&&t._d)t.classList.add("bad")}
     if(q.k==="p"){[].forEach.call(gP.querySelectorAll(".pt"),function(g){if(g._o===q.t)g.classList.add("ok");if(!good&&t&&t.closest&&t.closest(".pt")===g)g.classList.add("bad")})}
@@ -88,7 +89,7 @@
       ' <button class="btn" id="qnext">'+(quiz.i+1<quiz.qs.length?L("Next","अगला"):L("See score","स्कोर देखें"))+'</button>');
     document.getElementById("qnext").onclick=function(){quiz.i++;if(quiz.i<quiz.qs.length)ask();else done()};
   }
-  function done(){var r=quiz.right,n=quiz.qs.length;qbox.innerHTML='<div class="mq"><b>'+L("Round over: "+r+" of "+n+" right.","राउंड पूरा: "+n+" में से "+r+" सही।")+'</b></div>';
+  function done(){var r=quiz.right,n=quiz.qs.length;qbox.innerHTML='<div class="mq"><b>'+L("Round over: "+r+" of "+n+" right.","राउंड पूरा: "+n+" में से "+r+" सही।")+'</b><div id="qfb" class="small"></div></div>';
     show('<button class="btn" id="qagain">'+L("Play again","फिर खेलें")+'</button>');
     document.getElementById("qagain").onclick=function(){var k=quiz.kind;quiz=null;layer=k;startQuiz()};}
   document.getElementById("qstart").onclick=startQuiz;document.getElementById("qstop").onclick=stopQuiz;

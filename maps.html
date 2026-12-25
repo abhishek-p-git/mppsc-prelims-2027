@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><script>document.documentElement.setAttribute('data-lang',localStorage.getItem('lang')||'both')</script><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>MPPSC Prelims 2027 · MP maps</title><link href="assets/style.css?v=20261226b" rel="stylesheet"/></head><body>
+<title>MPPSC Prelims 2027 · MP maps</title><link href="assets/style.css?v=20261226c" rel="stylesheet"/></head><body>
 <main class="wrap">
 <style>
 .mpsvg{width:100%;height:auto;display:block;touch-action:manipulation}
@@ -22,12 +22,12 @@
 .maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .maptools .chips{display:flex;flex-wrap:wrap;gap:6px}
 #mapinfo{min-height:48px;margin:10px 0}
-.mq{margin:10px 0}
+#mapquiz{position:sticky;top:var(--navh,56px);z-index:12;background:var(--bg)}#mapquiz:empty{display:none}.mq{padding:8px 0;border-bottom:1px solid var(--line)}#qfb{margin-top:6px}#qfb .btn{margin-top:6px}
 @media (max-width:760px){.maptools .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.maptools .chips::-webkit-scrollbar{display:none}.dl{font-size:11px}}
 </style>
 <section class="hero"><p class="eyebrow"><span class="en" lang="en">MP maps</span><span class="hi" lang="hi">म.प्र. के मानचित्र</span></p><h1><span class="en" lang="en">Know where things are.<br/>Then test yourself.</span><span class="hi" lang="hi">जानें कौन-सी चीज़ कहाँ है।<br/>फिर ख़ुद को परखें।</span></h1>
 <p class="lead"><span class="en" lang="en">Districts, rivers, parks, heritage places and tribal areas of Madhya Pradesh on one map. Explore a layer, then press Quiz me and tap the right spot. On a phone, use the + button to zoom and drag the map.</span><span class="hi" lang="hi">मध्य प्रदेश के ज़िले, नदियाँ, उद्यान, धरोहर स्थल और जनजातीय क्षेत्र एक मानचित्र पर। कोई परत देखें, फिर “मुझसे पूछें” दबाकर सही जगह टैप करें। फ़ोन पर + बटन से ज़ूम करें और मानचित्र खिसकाएँ।</span></p></section>
-<div class="maptools no-print"><div class="chips">
+<div class="maptools no-print" id="maptools"><div class="chips">
 <button class="chip on" data-layer="districts"><span class="en" lang="en">Districts</span><span class="hi" lang="hi">ज़िले</span></button><button class="chip" data-layer="rivers"><span class="en" lang="en">Rivers</span><span class="hi" lang="hi">नदियाँ</span></button><button class="chip" data-layer="parks"><span class="en" lang="en">Parks and reserves</span><span class="hi" lang="hi">उद्यान और रिज़र्व</span></button><button class="chip" data-layer="places"><span class="en" lang="en">Heritage, mines and dams</span><span class="hi" lang="hi">धरोहर, खदानें और बाँध</span></button><button class="chip" data-layer="tribes"><span class="en" lang="en">Tribes</span><span class="hi" lang="hi">जनजातियाँ</span></button>
 </div>
 <span><button class="btn" id="qstart"><span class="en" lang="en">Quiz me</span><span class="hi" lang="hi">मुझसे पूछें</span></button><button class="btn ghost" id="qstop" style="display:none"><span class="en" lang="en">Stop quiz</span><span class="hi" lang="hi">क्विज़ रोकें</span></button></span>
@@ -38,5 +38,5 @@
 <div id="mapinfo" class="card"></div>
 <div class="note small"><span class="en" lang="en"><b>About this map:</b> district boundaries are from the Census 2011 (50 districts), simplified, from the DataMeet Community Maps Project (CC BY 2.5 India). Districts made later are not drawn: Agar Malwa (2013, from Shajapur), Niwari (2018, from Tikamgarh), and Mauganj (from Rewa), Pandhurna (from Chhindwara) and Maihar (from Satna), all in 2023. Hoshangabad is shown as Narmadapuram, its name since 2022. River courses and dot positions are approximate, for study only, and tribal areas show where each group mainly lives, not every district where it is found.</span><span class="hi" lang="hi"><b>इस मानचित्र के बारे में:</b> ज़िलों की सीमाएँ जनगणना 2011 (50 ज़िले) की हैं, सरल की गई, डेटामीट कम्युनिटी मैप्स प्रोजेक्ट (CC BY 2.5 India) से। बाद में बने ज़िले नहीं दिखाए गए: आगर मालवा (2013, शाजापुर से), निवाड़ी (2018, टीकमगढ़ से), और मऊगंज (रीवा से), पांढुर्णा (छिंदवाड़ा से) व मैहर (सतना से), तीनों 2023 में। होशंगाबाद को नर्मदापुरम दिखाया गया है, जो 2022 से इसका नाम है। नदियों के मार्ग और बिंदुओं की जगह अनुमानित हैं, केवल अध्ययन के लिए, और जनजातीय क्षेत्र दिखाते हैं कि हर समूह मुख्यतः कहाँ रहता है, हर वह ज़िला नहीं जहाँ वह मिलता है।</span></div>
 </main>
-<script src="assets/app.js?v=20261226b"></script><script src="assets/mpmap.js?v=20261226a"></script><script src="assets/mpmap-data.js?v=20261226a"></script><script src="assets/mpmapui.js?v=20261226a"></script>
+<script src="assets/app.js?v=20261226b"></script><script src="assets/mpmap.js?v=20261226a"></script><script src="assets/mpmap-data.js?v=20261226a"></script><script src="assets/mpmapui.js?v=20261226b"></script>
 </body></html>
