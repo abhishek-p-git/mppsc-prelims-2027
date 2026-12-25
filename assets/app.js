@@ -17,6 +17,10 @@
   var panels=groups.map(function(g){return '<div class="menu" id="menu-'+g[0]+'" hidden><div class="menu-in">'+g[3].map(function(p){return '<a href="'+p[0]+'"'+(p[0]===here?' class="on"':'')+'>'+L(p[1],p[2])+'</a>'}).join("")+'</div></div>'}).join("");
   nav.innerHTML='<div class="nav-in"><a class="brand" href="index.html">MPPSC <span>Prelims 2027</span></a><div class="links">'+links+'</div><div class="lang" role="group" aria-label="Language / भाषा"><button data-l="en">EN</button><button data-l="hi" lang="hi">हिन्दी</button><button data-l="both">EN + हिं</button></div><button class="theme" id="themeBtn" aria-label="Switch light or dark">◐</button></div>'+panels;
   document.body.insertBefore(nav,document.body.firstChild);
+  /* Keep --navh equal to the header's real height (it is taller on phones and in Hindi), so sticky bars sit just under it. */
+  (function(){function setH(){document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");}
+    setH();window.addEventListener("resize",setH);window.addEventListener("load",setH);
+    if(window.ResizeObserver)new ResizeObserver(setH).observe(nav);})();
   nav.querySelectorAll(".grp").forEach(function(b){b.onclick=function(e){e.stopPropagation();var m=document.getElementById("menu-"+b.dataset.g),open=m.hidden;
     nav.querySelectorAll(".menu").forEach(function(x){x.hidden=true});nav.querySelectorAll(".grp").forEach(function(x){x.setAttribute("aria-expanded","false")});
     if(open){m.hidden=false;b.setAttribute("aria-expanded","true")}}});
@@ -48,4 +52,23 @@
     var li=cb.closest("li");if(li)li.classList.toggle("done",cb.checked);
     cb.addEventListener("change",function(){localStorage.setItem(key,cb.checked?"1":"0");if(li)li.classList.toggle("done",cb.checked);});
   });
+})();
+
+/* Filter bar: a Filters button opens the subject chips. Open by default on wide screens, closed on phones;
+   on a phone, picking a chip closes the panel and jumps to the top of the list. */
+(function(){
+  var bar=document.querySelector(".fbar"); if(!bar)return;
+  var tog=bar.querySelector(".ftog"),panel=bar.querySelector(".fpanel"),sel=bar.querySelector(".fsel"); if(!tog||!panel)return;
+  var narrow=window.matchMedia?window.matchMedia("(max-width: 760px)"):{matches:false};
+  function setOpen(o){if(o)panel.removeAttribute("hidden");else panel.setAttribute("hidden","");tog.setAttribute("aria-expanded",o?"true":"false");}
+  setOpen(!narrow.matches);
+  tog.addEventListener("click",function(){setOpen(panel.hasAttribute("hidden"));});
+  function label(){var on=bar.querySelector(".chip.on");if(!sel)return;
+    if(!on||on.dataset.s==="all"){sel.innerHTML="";return;}
+    var c=on.cloneNode(true);[].forEach.call(c.querySelectorAll(".muted"),function(x){x.remove();});sel.innerHTML=": "+c.innerHTML;}
+  function toList(){var first=document.querySelector(".fsec:not(.hide)")||document.querySelector(".facts-l");if(!first)return;
+    var y=first.getBoundingClientRect().top+window.scrollY-bar.offsetHeight-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||56)-8;
+    if(window.scrollY>y||narrow.matches)window.scrollTo(0,Math.max(0,y));}
+  [].forEach.call(bar.querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){label();if(narrow.matches){setOpen(false);}toList();});});
+  label();
 })();

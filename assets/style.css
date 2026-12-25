@@ -169,3 +169,22 @@ table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-a
 table.t th{color:var(--text-2);font-weight:600}
 .tbl-wrap{overflow-x:auto}
 tr.weak td{background:rgba(255,59,48,.06)}
+
+/* Filter bars on long lists (fact bank, one-liners, search). The bar sits right under the site header,
+   whose height app.js stores in --navh, so nothing hides under it. On phones only one row stays pinned:
+   the search box and a Filters button; the subject chips open from that button and scroll sideways. */
+.fbar,.sbox{position:sticky;top:var(--navh,56px);z-index:15;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:8px;align-items:center}
+.frow input[type=search],.sbox input[type=search]{flex:1;min-width:0;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--surface);color:var(--text)}
+.ftog{flex:none;max-width:48%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftog[aria-expanded=true]{background:var(--text);color:var(--bg)}
+.fpanel[hidden]{display:none!important}
+.fbar .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fbar .chip{flex:none;white-space:nowrap}
+.fopts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px}
+.fsec h2,.fsec{scroll-margin-top:calc(var(--navh,56px) + 72px)}
+@media (max-width:760px){
+  .fbar .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+  .fbar .chips::-webkit-scrollbar{display:none}
+}
+.quiz-bar{top:var(--navh,52px)}

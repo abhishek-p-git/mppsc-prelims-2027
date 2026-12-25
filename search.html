@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><script>document.documentElement.setAttribute('data-lang',localStorage.getItem('lang')||'both')</script><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>MPPSC Prelims 2027 · Search the whole site</title><link href="assets/style.css" rel="stylesheet"/></head><body>
+<title>MPPSC Prelims 2027 · Search the whole site</title><link href="assets/style.css?v=20261225" rel="stylesheet"/></head><body>
 <main class="wrap">
-<style>.sbox{position:sticky;top:56px;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}.sbox input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:17px;background:var(--surface);color:var(--text)}
-.sres{list-style:none;margin:0;padding:0}.sres li{padding:12px 0;border-bottom:1px solid var(--line)}.sres a.pg{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}.sres .tx{display:block;margin-top:3px}.sres mark{background:var(--tint-orange,rgba(255,149,0,.25));color:inherit;border-radius:3px}
+<style>.sres{list-style:none;margin:0;padding:0}.sres li{padding:12px 0;border-bottom:1px solid var(--line)}.sres a.pg{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}.sres .tx{display:block;margin-top:3px}.sres mark{background:var(--tint-orange,rgba(255,149,0,.25));color:inherit;border-radius:3px}
 .sch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sch button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}</style>
 <section class="hero"><p class="eyebrow"><span class="en" lang="en">Search</span><span class="hi" lang="hi">खोज</span></p><h1><span class="en" lang="en">Find anything on the site.</span><span class="hi" lang="hi">साइट पर कुछ भी खोजें।</span></h1>
 <p class="lead"><span class="en" lang="en">Searches every page in English and Hindi: notes, sheets, the fact bank, one-liners, current affairs, the Hindu analysis and the flashcards. Tap a result to open that page at the right section.</span><span class="hi" lang="hi">हर पेज में अंग्रेज़ी और हिंदी दोनों में खोजता है: नोट्स, शीट, तथ्य बैंक, एक-पंक्ति तथ्य, करेंट अफेयर्स, हिंदू विश्लेषण और फ़्लैशकार्ड। परिणाम पर टैप करें, पेज सही हिस्से पर खुलेगा।</span></p></section>
 <div class="sbox"><input id="sq" type="search" autocomplete="off" placeholder="e.g. Kanha, Article 21, repo rate / जैसे कान्हा, अनुच्छेद 21" aria-label="Search the site"/>
+</div>
 <div class="sch"><span class="small muted" style="align-self:center"><span class="en" lang="en">Try:</span><span class="hi" lang="hi">आज़माएँ:</span></span><button type="button">Narmada</button><button type="button">Ladli Behna</button><button type="button">Article 21</button><button type="button">cheetah</button><button type="button">Tansen</button><button type="button">तानसेन</button></div>
-<p id="sc" class="small muted" style="margin:8px 0 0"></p></div>
+<p id="sc" class="small muted" style="margin:8px 0 0"></p>
 <ol id="sr" class="sres"></ol>
 <script src="assets/search-index.js"></script>
 <script>(function(){var q=document.getElementById("sq"),r=document.getElementById("sr"),c=document.getElementById("sc"),S=window.SIDX,T;
@@ -29,5 +29,5 @@ q.addEventListener("input",function(){clearTimeout(T);T=setTimeout(run,120)});
 document.querySelectorAll(".sch button").forEach(function(b){b.addEventListener("click",function(){q.value=b.textContent;run();q.focus()})});
 var m=location.hash.match(/^#q=(.*)$/);if(m)q.value=decodeURIComponent(m[1]);run();})();</script>
 </main>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261225"></script>
 </body></html>
