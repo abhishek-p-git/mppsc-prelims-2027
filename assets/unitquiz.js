@@ -1,8 +1,8 @@
 // Short quiz at the end of each notes unit: 10 random questions on that unit's topics, drawn from the site's checked question banks.
 (function(){
   var MAP={u1:["hist"],u2:["mp-hist","mp-culture"],u3:["geo"],u4:["mp-geo"],u5:["polity"],u6:["economy","mp-econ"],u7:["science","env"],u8:["current"],u9:["tech"],u10:["mp-tribe"],csat:["csat-quant","csat-reason","csat-read","csat-decide","csat-di"]};
-  var FILES=["assets/gs-data.js","assets/full-gs-data.js","assets/full-gs2-data.js","assets/full-gs3-data.js","assets/pyq-real.js","assets/csat-data.js","assets/full-csat-data.js","assets/full-csat2-data.js"];
-  var VARS=["GS_TESTS","FULL_GS","FULL_GS2","FULL_GS3","PYQ_REAL","CSAT_TESTS","FULL_CSAT","FULL_CSAT2"];
+  var FILES=["assets/gs-data.js","assets/full-gs-data.js","assets/full-gs2-data.js","assets/full-gs3-data.js","assets/pyq-real.js","assets/csat-data.js","assets/full-csat-data.js","assets/full-csat2-data.js","assets/pyq-csat.js"];
+  var VARS=["GS_TESTS","FULL_GS","FULL_GS2","FULL_GS3","PYQ_REAL","CSAT_TESTS","FULL_CSAT","FULL_CSAT2","PYQ_CSAT"];
   var loaded=null;
   function load(cb){if(loaded)return cb();var left=FILES.length;FILES.forEach(function(f){var s=document.createElement("script");s.src=f;s.onload=s.onerror=function(){if(--left===0){loaded=true;cb()}};document.body.appendChild(s)})}
   function L(en,hi){return '<span class="en" lang="en">'+en+'</span><span class="hi" lang="hi">'+hi+'</span>'}
