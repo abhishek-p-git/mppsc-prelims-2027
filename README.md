@@ -28,7 +28,7 @@ Every page is in English and Hindi. The switch at the top (EN, हिन्द�
 | `mock-tests.html` | Two CSAT mocks (50 questions) |
 | `full-mocks.html` | Full-length 100-question GS and CSAT papers, 2 hours each |
 | `daily.html` | Daily 10-question quiz and a tracker of scores, streak and topic accuracy |
-| `past-papers.html` | What recent MPPSC prelims asked, by topic, with practice questions |
+| `past-papers.html` | 583 real GS questions from the 2019 to 2026 prelims and 79 real CSAT questions, all reworded and second-checked, plus a practice set |
 | `flashcards.html` | 191 MP GK and static GK flashcards |
 | `ncert.html` | Chapter-wise notes on 12 NCERT books, linking to NCERT's official site |
 | `exam-updates.html` | Notification status, dates, pattern, exam-day rules, cut-offs |
