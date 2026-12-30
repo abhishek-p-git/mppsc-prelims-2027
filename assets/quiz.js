@@ -47,9 +47,13 @@ function runQuizPage(TESTS, rootId, opts){
     t.questions.forEach(function(q,i){
       out+='<div class="q" id="q'+i+'"><div class="qn">'+L("Question "+(i+1),"प्रश्न "+(i+1))+'</div><div class="qt">'+E(q.q,q.qh)+'</div>';
       q.o.forEach(function(o,j){out+='<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="r'+i+'" value="'+j+'"><span>('+"abcd"[j]+') '+E(o,q.oh&&q.oh[j]!==o?q.oh[j]:null)+'</span></label>'});
+      out+='<div class="sg" role="group" aria-label="Sure or guess"><span class="small muted">'+L("Mark it:","चिह्नित करें:")+'</span><button type="button" data-sg="s" data-q="'+i+'">'+L("Sure","पक्का")+'</button><button type="button" data-sg="g" data-q="'+i+'">'+L("Guess","अनुमान")+'</button></div>';
       out+='<div class="exp"><b>'+L("Answer","उत्तर")+': ('+"abcd"[q.a]+')</b> '+E(q.e||"",q.eh)+'</div></div>';
     });
     qs.innerHTML=out;
+    var sg={};
+    qs.querySelectorAll("[data-sg]").forEach(function(b){b.onclick=function(){if(done)return;var i=+b.dataset.q,k=b.dataset.sg;sg[i]=sg[i]===k?undefined:k;
+      qs.querySelectorAll('[data-q="'+i+'"]').forEach(function(x){x.classList.toggle("on",sg[i]===x.dataset.sg);x.setAttribute("aria-pressed",sg[i]===x.dataset.sg)})}});
     function count(){document.getElementById("cnt").innerHTML=Object.keys(ans).length+"/"+t.questions.length+" "+L("answered","हल किए")}
     count();
     qs.querySelectorAll("input[type=radio]").forEach(function(r){r.onchange=function(){
@@ -76,9 +80,21 @@ function runQuizPage(TESTS, rootId, opts){
       return '<h3 style="margin-top:22px">'+L("Topic-wise result, weakest first","विषय-वार परिणाम, सबसे कमज़ोर पहले")+'</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>'+L("Topic","विषय")+'</th><th>'+L("Right / asked","सही / पूछे")+'</th><th>'+L("Skipped","छोड़े")+'</th><th>'+L("Accuracy","सटीकता")+'</th><th>'+L("Marks","अंक")+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
         '<p class="small muted">'+L("Start your next revision with the topics marked Revise. The revision sheets page has one page for each.","अगला रिवीज़न “दोहराएँ” वाले विषयों से शुरू करें। रिवीज़न शीट पेज पर हर विषय का एक पेज है।")+' <a href="revision.html">'+L("Open revision sheets","रिवीज़न शीट खोलें")+'</a></p>';
     }
+    function sgTable(G,nm){
+      var A={s:[0,0],g:[0,0]},papers=0;try{(JSON.parse(localStorage.getItem("hist")||"[]")).forEach(function(h){if(h.sg){papers++;["s","g"].forEach(function(k){A[k][0]+=h.sg[k][0];A[k][1]+=h.sg[k][1]})}})}catch(e){}
+      if(!nm&&!papers)return '<p class="small muted" style="margin-top:14px">'+L("Tip: mark answers as Sure or Guess next time, and the result will show whether your guesses gain or lose marks.","सुझाव: अगली बार उत्तरों को “पक्का” या “अनुमान” चिह्नित करें, परिणाम बताएगा कि आपके अनुमान से अंक बढ़ते हैं या घटते हैं।")+'</p>';
+      function net(v){var x=3*v[0]-v[1];return (x>0?"+":"")+x}
+      function row(en,hi,v,a){return '<tr><td>'+L(en,hi)+'</td><td>'+v[0]+' / '+(v[0]+v[1])+'</td><td>'+net(v)+'</td><td>'+a[0]+' / '+(a[0]+a[1])+'</td><td>'+net(a)+'</td></tr>'}
+      var g=A.g,say;if(g[0]+g[1]<5)say=L("Mark a few more guesses to see a clear pattern.","साफ़ तस्वीर के लिए कुछ और अनुमान चिह्नित करें।");
+      else if(3*g[0]-g[1]>0)say=L("So far your guesses gain marks ("+Math.round(g[0]/(g[0]+g[1])*100)+"% right). Keep guessing when you can cut one option.","अब तक आपके अनुमान से अंक बढ़ते हैं ("+Math.round(g[0]/(g[0]+g[1])*100)+"% सही)। जब एक विकल्प काट सकें, अनुमान लगाते रहें।");
+      else say=L("So far your guesses lose marks ("+Math.round(g[0]/(g[0]+g[1])*100)+"% right; you need more than 25%). Skip more of them.","अब तक आपके अनुमान से अंक घटते हैं ("+Math.round(g[0]/(g[0]+g[1])*100)+"% सही; 25% से अधिक चाहिए)। ऐसे प्रश्न अधिक छोड़ें।");
+      return '<h3 style="margin-top:22px">'+L("Sure or guess","पक्का या अनुमान")+'</h3><div class="table-wrap"><table class="tbl"><thead><tr><th></th><th>'+L("This paper: right","इस पेपर में सही")+'</th><th>'+L("Marks","अंक")+'</th><th>'+L("All papers ("+papers+"): right","सभी पेपर ("+papers+"): सही")+'</th><th>'+L("Marks","अंक")+'</th></tr></thead><tbody>'+
+        row("Sure","पक्का",G.s,A.s)+row("Guess","अनुमान",G.g,A.g)+'</tbody></table></div><p class="small">'+say+'</p>';
+    }
     function submit(){
       if(done)return; done=true; clearInterval(timerId);
-      var c=0,w=0; t.questions.forEach(function(q,i){if(ans[i]===undefined)return; if(ans[i]===q.a)c++; else w++; });
+      var c=0,w=0,SG={s:[0,0],g:[0,0]},nsg=0; t.questions.forEach(function(q,i){if(ans[i]===undefined)return; var ok=ans[i]===q.a; if(ok)c++; else w++; if(sg[i]){nsg++;SG[sg[i]][ok?0:1]++;} });
+      qs.querySelectorAll("[data-sg]").forEach(function(x){x.disabled=true});
       t.questions.forEach(function(q,i){mark(i);book(i)});
       qs.querySelectorAll("input").forEach(function(x){x.disabled=true});
       var n=t.questions.length, score=3*c-w, max=3*n, pct=Math.round(score/max*1000)/10;
@@ -86,7 +102,7 @@ function runQuizPage(TESTS, rootId, opts){
       var accuracy=(c+w)?Math.round(c/(c+w)*100):0;
       try{var tp={};t.questions.forEach(function(q,i){var k=q.t||t.topic||"other";if(!tp[k])tp[k]=[0,0,0];tp[k][2]++;if(ans[i]!==undefined){tp[k][1]++;if(ans[i]===q.a)tp[k][0]++;}});
         if(!opts.noHist){var hist=JSON.parse(localStorage.getItem("hist")||"[]");
-        hist.push({id:t.id,ti:t.title,th:t.titleh||"",d:new Date().toISOString(),s:score,m:max,c:c,w:w,n:n,p:practice?1:0,tp:tp});
+        var he={id:t.id,ti:t.title,th:t.titleh||"",d:new Date().toISOString(),s:score,m:max,c:c,w:w,n:n,p:practice?1:0,tp:tp};if(nsg)he.sg=SG;hist.push(he);
         if(hist.length>600)hist=hist.slice(-600);localStorage.setItem("hist",JSON.stringify(hist));}}catch(e){}
       if(opts.onSubmit)try{opts.onSubmit()}catch(e){}
       var verdict=pct>=40?'<span class="pill green">'+L("Above the 40% qualifying line","40% क्वालिफाइंग रेखा से ऊपर")+'</span>':'<span class="pill red">'+L("Below the 40% qualifying line","40% क्वालिफाइंग रेखा से नीचे")+'</span>';
@@ -95,7 +111,7 @@ function runQuizPage(TESTS, rootId, opts){
       document.getElementById("sub").disabled=true;
       document.getElementById("res").innerHTML='<div class="card result" style="margin-top:20px"><p class="eyebrow">'+L("Your result","आपका परिणाम")+'</p><div class="stat">'+score+' / '+max+'</div><p class="muted">'+pct+'%</p>'+verdict+
         '<div class="stats" style="margin-top:16px"><div class="card"><div class="stat" style="font-size:32px;color:var(--green)">'+c+'</div><span class="small">'+L("Correct","सही")+' (+'+(3*c)+')</span></div><div class="card"><div class="stat" style="font-size:32px;color:var(--red)">'+w+'</div><span class="small">'+L("Wrong","गलत")+' (−'+w+')</span></div><div class="card"><div class="stat" style="font-size:32px">'+(n-c-w)+'</div><span class="small">'+L("Skipped","छोड़े")+' (0)</span></div><div class="card"><div class="stat" style="font-size:32px">'+accuracy+'%</div><span class="small">'+L("Accuracy","सटीकता")+'</span></div></div>'+
-        topicTable(tp)+(w?'<p class="small" style="margin-top:14px">'+L("Your "+w+" wrong answers are saved in your mistake book. They come back there until you get each one right.","आपके "+w+" ग़लत उत्तर आपकी ग़लतियों की कॉपी में सहेजे गए हैं। हर एक सही होने तक वे वहाँ लौटते रहेंगे।")+' <a href="mistakes.html">'+L("Open mistake book","ग़लतियों की कॉपी खोलें")+'</a></p>':'')+
+        sgTable(SG,nsg)+topicTable(tp)+(w?'<p class="small" style="margin-top:14px">'+L("Your "+w+" wrong answers are saved in your mistake book. They come back there until you get each one right.","आपके "+w+" ग़लत उत्तर आपकी ग़लतियों की कॉपी में सहेजे गए हैं। हर एक सही होने तक वे वहाँ लौटते रहेंगे।")+' <a href="mistakes.html">'+L("Open mistake book","ग़लतियों की कॉपी खोलें")+'</a></p>':'')+
         '<p class="small muted" style="margin-top:14px">'+L("Rule of thumb under −1 marking: if you can cut one option, guessing is worth it on average (3 × 1/3 − 1 × 2/3 = +0.33). With zero idea, a pure guess averages 0, so skip.","−1 अंकन में मोटा नियम: एक विकल्प काट सकें तो अनुमान औसतन फायदेमंद है (3 × 1/3 − 1 × 2/3 = +0.33)। बिल्कुल पता न हो तो अंधा अनुमान औसतन 0 देता है, इसलिए छोड़ दें।")+'</p><button class="btn" onclick="scrollTo(0,0)">'+L("Review answers above","ऊपर उत्तर देखें")+'</button></div>';
       document.getElementById("res").scrollIntoView({behavior:"smooth"});
     }
