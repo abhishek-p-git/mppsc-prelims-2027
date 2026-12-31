@@ -36,3 +36,5 @@
 #at-map text{fill:var(--mapink);stroke:var(--halo);paint-order:stroke;stroke-linejoin:round;font-family:var(--ui),sans-serif;font-weight:500}#at-map text.b{font-weight:700}#at-map text.lt{fill:var(--mapink);opacity:.65;stroke:none}
 @media (max-width:900px){.at-grid{grid-template-columns:minmax(0,1fr)}#at-map{height:min(50vh,520px)}.at-bar{padding-left:10px}#at-ask .btn{display:inline-flex}.at-panel{position:static;max-height:none}.at-lay{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.at-lay button{flex:0 0 auto}}
 @media print{.at-box,.at-top,.at-lay,.at-panel{display:none}}
+.at .filters button.on .hi-in,.at .filters button.on .at-c{color:#fff;opacity:.85}
+@media (max-width:900px){.at .filters.at-lay{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}}
