@@ -10,7 +10,7 @@
   if(enough){
     weak.slice(0,3).forEach(function(r){var nm=TOPICS[r.t];h+='<li><b>'+L(nm[0],nm[1])+'</b> <span class="small muted">'+L(Math.round(r.acc*100)+"% right so far",Math.round(r.acc*100)+"% सही अब तक")+'</span><br><a class="btn" href="practice.html#t='+r.t+'">'+L("Practise 15","15 का अभ्यास")+'</a> <a class="small" href="revision.html#'+BANK.rev(r.t)+'">'+L("Revision sheet","रिवीज़न शीट")+'</a></li>'});
   }
-  if(miss)h+='<li><b>'+L("Mistake book","ग़लतियों की कॉपी")+'</b> <span class="small muted">'+L(miss+" questions waiting",miss+" प्रश्न बाकी")+'</span> <a class="small" href="mistakes.html">'+L("Open","खोलें")+'</a></li>';
+  if(miss)h+='<li><b>'+L("Mistake book","ग़लतियों की कॉपी")+'</b> <span class="small muted">'+L(miss+(miss==1?" question waiting":" questions waiting"),miss+" प्रश्न बाकी")+'</span> <a class="small" href="mistakes.html">'+L("Open","खोलें")+'</a></li>';
   if(row){var c=row.cells,t=[1,2,3].map(function(k){return c[k]?c[k].innerHTML:""}).filter(Boolean);
     h+='<li><b>'+L(enough||miss?"Then the sprint's plan for today":"The sprint's plan for today",enough||miss?"फिर आज की योजना":"आज की योजना")+'</b><ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+
       '<label class="td-c"><input type="checkbox" id="td-c"'+(cb.checked?" checked":"")+'> '+L("Day "+day+" done","दिन "+day+" पूरा")+'</label></li>'}
