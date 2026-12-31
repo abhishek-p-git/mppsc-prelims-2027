@@ -19,3 +19,4 @@
 @media(max-width:620px){#sc-g{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:thin}#sc-g button{flex:none}}
 @media(max-width:520px){.sc-r{grid-template-columns:1fr;gap:2px}.sc{padding:14px}}
 @media print{#sc-t,#sc-g,#sc-find{display:none}}
+.scp .filters button.on .hi-in,.scp .filters button.on .hi,.scp .filters button.on .sc-n{color:#fff;opacity:.9}

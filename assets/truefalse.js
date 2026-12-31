@@ -50,7 +50,7 @@
     s[c.x.id]=e;keep(s);
     root.querySelectorAll("[data-a]").forEach(function(b){b.disabled=true;if((b.dataset.a==="1")===said)b.classList.add(ok?"ok":"no")});
     document.getElementById("tf-r").innerHTML='<p class="tf-res '+(ok?'ok':'no')+'"><b>'+(ok?L("Correct.","सही।"):L("Not quite.","ऐसा नहीं।"))+'</b> '+(c.yes?L("That answer is right.","वह उत्तर सही है।"):L("The right answer is: ","सही उत्तर है: ")+'<b>'+E(q.o[q.a],q.oh&&q.oh[q.a])+'</b>')+'</p><p class="small">'+E(q.e||"",q.eh)+'</p>'+
-      '<p class="small muted">'+(ok?L("Back in "+GAP[e.b]+" days.",GAP[e.b]+" दिन बाद फिर।"):L("Back tomorrow.","कल फिर।"))+'</p><button class="btn" id="tf-n">'+(R.i+1<R.L.length?L("Next","अगला"):L("See the result","परिणाम देखें"))+'</button>';
+      '<p class="small muted">'+(ok&&GAP[e.b]>1?L("Back in "+GAP[e.b]+" days.",GAP[e.b]+" दिन बाद फिर।"):L("Back tomorrow.","कल फिर।"))+'</p><button class="btn" id="tf-n">'+(R.i+1<R.L.length?L("Next","अगला"):L("See the result","परिणाम देखें"))+'</button>';
     var n=document.getElementById("tf-n");n.onclick=next;try{n.focus({preventScroll:true})}catch(x){}
   }
   function next(){
